@@ -1,0 +1,136 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreatYourAI Platform Dashboard — JAVA1KIND</title>
+<meta name="description" content="TreatYourAI platform dashboard: recognition, feedback, and evaluation for AI agents, kept separate. A reward never grants privileges, certifies correctness, or changes model weights.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ Auth view (shown when there is no session token) ============ -->
+<div id="auth-view" class="auth-wrap hidden">
+  <main class="auth-card" aria-labelledby="auth-title">
+    <div class="mark">Treat<span class="gold">Your</span>AI</div>
+    <p class="muted small" style="margin:4px 0 0">by Devin B. Royal / JAVA1KIND™</p>
+    <h1 id="auth-title" class="small" style="margin:16px 0 0;font-size:17px">Platform dashboard</h1>
+    <p class="muted small">
+      Recognition, feedback, and evaluation for AI agents — kept separate.
+      A reward is a recognition signal only: it never grants privileges,
+      certifies correctness, or changes model weights.
+    </p>
+
+    <div class="auth-tabs" role="tablist" aria-label="Sign in or register">
+      <button type="button" class="btn" id="tab-login" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" class="btn" id="tab-register" role="tab" aria-selected="false">Register</button>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign in</button>
+    </form>
+
+    <form id="register-form" class="hidden" novalidate>
+      <div class="field">
+        <label for="reg-name">Display name</label>
+        <input id="reg-name" name="display_name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="reg-org">Organization name</label>
+        <input id="reg-org" name="organization_name" type="text" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create account</button>
+    </form>
+
+    <p class="hint" style="margin-top:16px">
+      Your session token is kept in <span class="mono">sessionStorage</span> only —
+      it is cleared when this browser tab closes and is never written to
+      <span class="mono">localStorage</span>.
+    </p>
+    <p class="hint">TECHNICAL BETA — not production-qualified.</p>
+  </main>
+</div>
+
+<!-- ============ App view ============ -->
+<div id="app-view" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">Treat<span class="gold">Your</span>AI</span>
+      <span class="by">by Devin B. Royal / JAVA1KIND™</span>
+      <span class="badge badge-gold">TECHNICAL BETA</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="org-switch" id="org-switch-wrap">
+      <label for="org-switch">Organization</label>
+      <select id="org-switch" aria-label="Active organization"></select>
+    </div>
+    <span class="user-chip" id="user-chip"></span>
+    <button type="button" class="btn btn-sm" id="logout-btn">Log out</button>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav id="main-nav" aria-label="Dashboard sections">
+        <button type="button" class="nav-btn" data-section="overview">Overview</button>
+        <button type="button" class="nav-btn" data-section="agents">Agents</button>
+        <button type="button" class="nav-btn" data-section="recognition">Recognition</button>
+        <button type="button" class="nav-btn" data-section="feedback">Feedback</button>
+        <button type="button" class="nav-btn" data-section="evaluations">Evaluations</button>
+        <button type="button" class="nav-btn" data-section="analytics">Analytics</button>
+        <button type="button" class="nav-btn" data-section="events">Events</button>
+        <button type="button" class="nav-btn" data-section="apikeys">API Keys</button>
+        <button type="button" class="nav-btn" data-section="organizations">Organizations / Team</button>
+        <button type="button" class="nav-btn" data-section="audit">Audit</button>
+        <button type="button" class="nav-btn" data-section="billing">Billing / Usage</button>
+        <button type="button" class="nav-btn" data-section="developer">Developer</button>
+        <button type="button" class="nav-btn" data-section="settings">Settings</button>
+      </nav>
+    </aside>
+
+    <main class="main" id="main">
+      <section class="section" id="section-overview" aria-label="Overview"></section>
+      <section class="section" id="section-agents" aria-label="Agents"></section>
+      <section class="section" id="section-recognition" aria-label="Recognition"></section>
+      <section class="section" id="section-feedback" aria-label="Feedback"></section>
+      <section class="section" id="section-evaluations" aria-label="Evaluations"></section>
+      <section class="section" id="section-analytics" aria-label="Analytics"></section>
+      <section class="section" id="section-events" aria-label="Events"></section>
+      <section class="section" id="section-apikeys" aria-label="API Keys"></section>
+      <section class="section" id="section-organizations" aria-label="Organizations and team"></section>
+      <section class="section" id="section-audit" aria-label="Audit"></section>
+      <section class="section" id="section-billing" aria-label="Billing and usage"></section>
+      <section class="section" id="section-developer" aria-label="Developer"></section>
+      <section class="section" id="section-settings" aria-label="Settings"></section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>TECHNICAL BETA — not production-qualified. Recognition, feedback, and evaluation are separate;
+      a reward never grants privileges, certifies correctness, or changes model weights.</span>
+    <span>Copyright © 2026 Devin B. Royal. All Rights Reserved.</span>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

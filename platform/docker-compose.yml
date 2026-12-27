@@ -1,0 +1,17 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+# Optional. Equivalent no-Docker path: ./start.sh
+services:
+  treatyourai:
+    build: .
+    ports:
+      - "8765:8765"
+    environment:
+      TREATYOURAI_HOST: "0.0.0.0"
+      TREATYOURAI_PORT: "8765"
+      TREATYOURAI_DB: "/data/treatyourai.db"
+    volumes:
+      - treatyourai-data:/data
+    restart: unless-stopped
+volumes:
+  treatyourai-data:
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

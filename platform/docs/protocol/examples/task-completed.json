@@ -1,0 +1,10 @@
+{
+  "spec_version": "1.0",
+  "event_type": "agent.task.completed",
+  "agent_id": "<agent_id>",
+  "task_id": "task-42",
+  "metadata": {
+    "duration_ms": 1830
+  },
+  "idempotency_key": "task-42-completed"
+}

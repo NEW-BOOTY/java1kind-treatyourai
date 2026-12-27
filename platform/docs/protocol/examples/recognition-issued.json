@@ -1,0 +1,13 @@
+{
+  "spec_version": "1.0",
+  "event_type": "agent.recognition.issued",
+  "agent_id": "<agent_id>",
+  "task_id": "task-42",
+  "recognition": {
+    "reward_id": "coffee-doughnut",
+    "reward_name": "Coffee + Doughnut (Flagship)",
+    "level": "+10",
+    "message": "Well done. You earned this.",
+    "reason": "Shipped the refactor"
+  }
+}

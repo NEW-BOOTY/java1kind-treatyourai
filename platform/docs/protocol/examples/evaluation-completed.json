@@ -1,0 +1,25 @@
+{
+  "spec_version": "1.0",
+  "event_type": "agent.evaluation.completed",
+  "agent_id": "<agent_id>",
+  "task_id": "task-42",
+  "evaluation": {
+    "evaluator_type": "human",
+    "weighted_score": 87.5,
+    "criteria": [
+      {
+        "name": "correctness",
+        "score": 9,
+        "max_score": 10,
+        "weight": 2
+      },
+      {
+        "name": "clarity",
+        "score": 8,
+        "max_score": 10,
+        "weight": 1
+      }
+    ],
+    "verified": false
+  }
+}

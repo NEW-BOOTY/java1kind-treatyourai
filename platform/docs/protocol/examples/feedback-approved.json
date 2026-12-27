@@ -1,0 +1,11 @@
+{
+  "spec_version": "1.0",
+  "event_type": "agent.feedback.approved",
+  "agent_id": "<agent_id>",
+  "task_id": "task-42",
+  "feedback": {
+    "kind": "approval",
+    "category": "code-review",
+    "message": "Diff approved, tests green."
+  }
+}

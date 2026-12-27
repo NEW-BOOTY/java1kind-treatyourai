@@ -1,0 +1,10 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+name = "treatyourai"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-25"
+
+[[kv_namespaces]]
+binding = "REQUESTS"
+id = "feab06a125c3453498d457635d796487"
+preview_id = "feab06a125c3453498d457635d796487"
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

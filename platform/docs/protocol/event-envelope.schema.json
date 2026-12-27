@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rewards.java1kind.xyz/protocol/v1/event-envelope.schema.json",
+  "title": "TreatYourAI Feedback Protocol v1 \u2014 Event Envelope",
+  "description": "Recognition, feedback, and evaluation are separate concepts. A recognition event never grants privileges, certifies task correctness, or changes model weights. Copyright \u00a9 2026 Devin B. Royal. All Rights Reserved.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "event_type",
+    "agent_id"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$",
+      "examples": [
+        "1.0"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Server-assigned on ingestion."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "agent.registered",
+        "agent.task.started",
+        "agent.task.completed",
+        "agent.task.failed",
+        "agent.feedback.recorded",
+        "agent.feedback.approved",
+        "agent.feedback.rejected",
+        "agent.evaluation.completed",
+        "agent.recognition.issued",
+        "agent.recognition.revoked"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO-8601. Server defaults to receive time."
+    },
+    "tenant_id": {
+      "type": "string",
+      "description": "Server-assigned from authenticated organization; client values are ignored."
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "evaluation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "evaluator_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "automated"
+          ]
+        },
+        "weighted_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "score"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "score": {
+                "type": "number"
+              },
+              "max_score": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "False unless an independent verification process exists; scores are never presented as independently verified by default."
+        }
+      }
+    },
+    "recognition": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "reward_id": {
+          "type": "string"
+        },
+        "reward_name": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "+1",
+            "+10",
+            "+100",
+            "LEGENDARY"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "feedback": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "approval",
+            "rejection",
+            "corrective",
+            "automated"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Actor, source, received_at are server-stamped; clients may add source.",
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Unique per tenant; replays return the original event."
+    }
+  },
+  "additionalProperties": true
+}

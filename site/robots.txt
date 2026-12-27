@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rewards.java1kind.xyz/sitemap.xml
